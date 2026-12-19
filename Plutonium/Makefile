@@ -7,7 +7,7 @@ $(error "Please set DEVKITPRO in your environment. export DEVKITPRO=<path to>/de
 endif
 
 include $(DEVKITPRO)/devkitA64/base_rules
-include $(DEVKITPRO)/libnx/switch_rules
+include $(DEVKITPRO)/libounce/switch2_rules
 
 #---------------------------------------------------------------------------------
 # TARGET is the name of the output
@@ -23,7 +23,7 @@ INCLUDES	:=	Include Include/pu Include/pu/audio Include/pu/ui Include/pu/ui/elm 
 #---------------------------------------------------------------------------------
 # options for code generation
 #---------------------------------------------------------------------------------
-ARCH	:=	-march=armv8-a -mtune=cortex-a57 -mtp=soft -fPIC -ftls-model=local-exec
+ARCH	:=	$(SWITCH2_CPU) -mtp=soft -fPIC -ftls-model=local-exec
 
 CFLAGS	:=	-g -D__SWITCH__ \
 			-ffunction-sections \
@@ -31,7 +31,7 @@ CFLAGS	:=	-g -D__SWITCH__ \
 			$(ARCH) \
 
 CFLAGS	+=	$(INCLUDE)
-CFLAGS	+=	`$(PREFIX)pkg-config --cflags freetype2` -Wall
+CFLAGS	+=	-I$(PORTLIBS)/include/freetype2 -I$(PORTLIBS)/include/freetype2/freetype -Wall
 
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++17 -Wall
 
